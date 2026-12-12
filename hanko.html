@@ -1,0 +1,46 @@
+<html>
+  <head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Yuji+Mai&display=swap');
+:root {
+  --hanko-size: 9.5mm;
+  --hanko-border: 0.3mm;
+  --fg-color: #EF454ADD;
+}
+div, body {
+  margin: 0;
+  padding: 0;
+}
+.hanko {
+  width: calc(var(--hanko-size) - 2 * var(--hanko-border));
+  height: calc(var(--hanko-size) - 2 * var(--hanko-border));
+  border-radius: 50%;
+  border: solid var(--fg-color) 0.3mm;
+  writing-mode: vertical-rl;
+  display: grid;
+  place-items: center;
+  color: var(--fg-color);
+}
+.name {
+  font-family: "Yuji Mai", serif;
+  /* Please adjust values based on your name */
+  transform: scaleX(1.3);
+  font-size: 4.4mm;
+  letter-spacing: -0.2mm;
+  text-indent: -0.5mm;
+}
+@media print {
+	@page {
+		margin: 0;
+		padding: 0;
+		size: var(--hanko-size) var(--hanko-size);
+    }
+}
+</style>
+  </head>
+  <body>
+    <div class="hanko">
+      <div class="name">名前</div>
+    </div>
+  </body>
+</html>

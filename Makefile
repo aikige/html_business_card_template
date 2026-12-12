@@ -39,6 +39,9 @@ $(PNG_FILES_P): %.png: %.html portrait.css $(DEPS) crop.py
 	bash convert_by_chrome.sh $< $@
 	python crop.py $@ $@ 0,0,$(PNG_SIZE_P)
 
+hanko.png: hanko.html
+	PX_SIZE=36,36 bash convert_by_chrome.sh $< $@
+
 depend: requirements.txt
 	python -m pip install -r $<
 

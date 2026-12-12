@@ -20,15 +20,16 @@ else
 		grealpath $1
 	}
 fi
-opt="--headless --disable-gpu"
 input=$(adjpath $1)
 output=$(adjpath $2)
+scale=${SCALE_FACTOR-"3"}
+opt="--headless --disable-gpu --default-background-color=00000000 --force-device-scale-factor=$scale"
 #opt="--headless=new --remote-debugging-port=0"
 if [[ "$2" =~ _l\.png$ ]]; then
 	# 97x61mm in px.
 	px_size=${PX_SIZE-"367,231"}
 	opt+=" --screenshot=$output --window-size=$px_size"
-elif [[ "$2" =~ _p\.png$ ]]; then
+elif [[ "$2" =~ \.png$ ]]; then
 	#px_size=${PX_SIZE-"231,367"}
 	px_size=${PX_SIZE-"231,500"}
 	opt+=" --screenshot=$output --window-size=$px_size"
